@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RapiGo | Aplicación de Delivery</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="encabezado" id="inicio">
+    <div class="logo">Rapi<span>Go</span></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">&#9776;</button>
+    <nav class="menu" id="navMenu">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#categorias">Categorías</a></li>
+        <li><a href="#restaurantes">Restaurantes</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto" class="boton-nav">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="carrito-btn" id="carritoBtn" title="Ver carrito">
+      🛒 <span class="carrito-count" id="carritoCount">0</span>
+    </button>
+  </header>
+
+  <!-- Panel carrito -->
+  <div class="carrito-panel" id="carritoPanel">
+    <h3>🛒 Tu pedido</h3>
+    <ul id="listaCarrito"><li class="carrito-vacio">Aún no has agregado nada.</li></ul>
+    <div class="carrito-total" id="carritoTotal" hidden>
+      <strong>Total estimado: </strong><span id="totalMonto">RD$0</span>
+    </div>
+    <button class="btn-principal btn-bloque" id="btnPedir" hidden>Confirmar pedido</button>
+    <button class="btn-secundario btn-bloque" id="cerrarCarrito">Cerrar</button>
+  </div>
+
+  <!-- ========= CONTENIDO PRINCIPAL ========= -->
+  <div class="contenedor-principal">
+    <main>
+
+      <section class="hero">
+        <div class="hero-texto">
+          <h1>Tu comida favorita,<br>en minutos</h1>
+          <p>Pide en tus restaurantes preferidos y recíbelo directo en tu puerta con <strong>RapiGo</strong>. Rápido, fácil y seguro.</p>
+          <a href="#categorias" class="btn-principal">Pedir ahora</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=600&h=280&q=80" alt="Repartidor RapiGo en moto" class="hero-img">
+      </section>
+
+
+  
+      <section id="categorias" class="categorias">
+        <h2>Categorías populares</h2>
+        <ul class="lista-categorias" id="listaCategorias">
+          <li class="cat activa" data-cat="todas">Todas</li>
+          <li class="cat" data-cat="criolla">🍲 Criolla</li>
+          <li class="cat" data-cat="pizza">🍕 Pizza</li>
+          <li class="cat" data-cat="rapida">🍔 Rápida</li>
+          <li class="cat" data-cat="saludable">🥗 Saludable</li>
+          <li class="cat" data-cat="bebidas">🥤 Bebidas</li>
+          <li class="cat" data-cat="postres">🍮 Postres</li>
+        </ul>
+      </section>
+
+  
+      <section id="restaurantes" class="seccion-restaurantes">
+        <h2>Restaurantes destacados</h2>
+        <p id="sinResultados" class="sin-resultados" hidden>No hay restaurantes en esta categoría aún.</p>
+
+        <div class="grid-restaurantes">
+
+          <article class="tarjeta" data-cat="criolla">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=400&h=220&q=80" alt="Plato de comida criolla" class="tarjeta-img">
+            <div class="tarjeta-cuerpo">
+              <h3>El Buen Sabor</h3>
+              <p class="descripcion">Comida criolla casera, entrega en 25 min aprox.</p>
+              <p class="precio">Envío: <strong>RD$80</strong></p>
+              <button class="btn-agregar btn-principal" data-nombre="El Buen Sabor" data-precio="350">+ Agregar</button>
+            </div>
+          </article>
+
+          <article class="tarjeta" id="destacado" data-cat="pizza">
+            <span class="badge">⭐ Destacado</span>
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&h=220&q=80" alt="Pizza artesanal recién horneada" class="tarjeta-img">
+            <div class="tarjeta-cuerpo">
+              <h3>Pizza Veloz</h3>
+              <p class="descripcion">Pizzas artesanales recién horneadas, envío gratis.</p>
+              <p class="precio">Envío: <strong>Gratis</strong></p>
+              <button class="btn-agregar btn-principal" data-nombre="Pizza Veloz" data-precio="420">+ Agregar</button>
+            </div>
+          </article>
+
+          <article class="tarjeta" data-cat="saludable">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&h=220&q=80" alt="Bowl de comida saludable" class="tarjeta-img">
+            <div class="tarjeta-cuerpo">
+              <h3>Verde Vital</h3>
+              <p class="descripcion">Opciones saludables y bowls naturales frescos.</p>
+              <p class="precio">Envío: <strong>RD$60</strong></p>
+              <button class="btn-agregar btn-principal" data-nombre="Verde Vital" data-precio="280">+ Agregar</button>
+            </div>
+          </article>
+
+          <article class="tarjeta" data-cat="rapida">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&h=220&q=80" alt="Hamburguesa fresca" class="tarjeta-img">
+            <div class="tarjeta-cuerpo">
+              <h3>BurgerXpress</h3>
+              <p class="descripcion">Hamburguesas y combos listos en 15 minutos.</p>
+              <p class="precio">Envío: <strong>RD$70</strong></p>
+              <button class="btn-agregar btn-principal" data-nombre="BurgerXpress" data-precio="390">+ Agregar</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 5.3 – Herencia y cascada visible -->
+      <!-- Demostración: h3 general = #444, .tarjeta h3 = #e63946, #destacado h3 = #1d3557 -->
+
+
+      <section id="nosotros" class="nosotros">
+        <h2>¿Por qué elegir RapiGo?</h2>
+        <ol class="lista-beneficios">
+          <li>Entrega rápida con rastreo en tiempo real</li>
+          <li>Más de 200 restaurantes aliados en todo el país</li>
+          <li>Pago en efectivo, tarjeta o billetera digital</li>
+          <li>Promociones y descuentos exclusivos cada semana</li>
+          <li>Atención al cliente disponible 24/7</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <aside class="barra-lateral">
+      <h3>¿Sabías que...?</h3>
+      <p>El tiempo promedio de entrega de RapiGo es de <strong>22 minutos</strong>.</p>
+      <hr>
+      <h3>Búsqueda rápida</h3>
+      <div class="buscador">
+        <input type="text" id="campoBusqueda" placeholder="Ej: pizza, criolla..." aria-label="Buscar restaurante">
+        <button id="btnBuscar" class="btn-principal">Buscar</button>
+      </div>
+      <p id="resultadoBusqueda" class="resultado-busqueda" hidden></p>
+      <hr>
+      <h3>Síguenos</h3>
+      <ul class="lista-redes">
+        <li><a href="#" class="red instagram">📸 Instagram</a></li>
+        <li><a href="#" class="red facebook">👍 Facebook</a></li>
+        <li><a href="#" class="red tiktok">🎵 TikTok</a></li>
+      </ul>
+      <hr>
+      <h3>Oferta del día</h3>
+      <div class="oferta" id="ofertaBox">
+        <p>¡Cargando oferta...</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========= PIE DE PÁGINA ========= -->
+  <footer id="contacto" class="pie">
+    <div class="pie-columnas">
+      <div>
+        <p class="logo-footer">Rapi<span>Go</span></p>
+        <p>Tu aliado de confianza para pedir comida a domicilio.</p>
+      </div>
+      <div>
+        <p><strong>Contacto</strong></p>
+        <p>📧 contacto@rapigo.com</p>
+        <p>📞 (809) 555-0123</p>
+      </div>
+      <div>
+        <p><strong>Legal</strong></p>
+        <ul class="lista-footer">
+          <li><a href="#">Términos y condiciones</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pie-copy">&copy; 2026 RapiGo – Lia Ramirez Aplicación de Delivery. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- ========= TOAST / NOTIFICACIÓN ========= -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ========= JAVASCRIPT ========= -->
+  <script>
+    // ─── 1. MENÚ HAMBURGUESA (responsive) ───────────────────────────
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu    = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('abierto');
+    });
+    // Cerrar menú al hacer clic en enlace
+    navMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navMenu.classList.remove('abierto'));
+    });
+
+    // ─── 2. FILTRO DE CATEGORÍAS ────────────────────────────────────
+    const categorias   = document.querySelectorAll('.cat');
+    const tarjetas     = document.querySelectorAll('.tarjeta');
+    const sinResultados = document.getElementById('sinResultados');
+
+    categorias.forEach(cat => {
+      cat.addEventListener('click', () => {
+        // Resaltar categoría activa
+        categorias.forEach(c => c.classList.remove('activa'));
+        cat.classList.add('activa');
+
+        const sel = cat.dataset.cat;
+        let visible = 0;
+        tarjetas.forEach(t => {
+          if (sel === 'todas' || t.dataset.cat === sel) {
+            t.style.display = '';
+            visible++;
+          } else {
+            t.style.display = 'none';
+          }
+        });
+        sinResultados.hidden = visible > 0;
+      });
+    });
+
+    // ─── 3. CARRITO DE COMPRAS ──────────────────────────────────────
+    let carrito = [];
+    const carritoBtn   = document.getElementById('carritoBtn');
+    const carritoPanel = document.getElementById('carritoPanel');
+    const cerrarCarrito= document.getElementById('cerrarCarrito');
+    const listaCarrito = document.getElementById('listaCarrito');
+    const carritoCount = document.getElementById('carritoCount');
+    const carritoTotal = document.getElementById('carritoTotal');
+    const totalMonto   = document.getElementById('totalMonto');
+    const btnPedir     = document.getElementById('btnPedir');
+
+    carritoBtn.addEventListener('click', () => {
+      carritoPanel.classList.toggle('abierto');
+    });
+    cerrarCarrito.addEventListener('click', () => {
+      carritoPanel.classList.remove('abierto');
+    });
+
+    document.querySelectorAll('.btn-agregar').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nombre = btn.dataset.nombre;
+        const precio = parseInt(btn.dataset.precio);
+        const existe = carrito.find(i => i.nombre === nombre);
+        if (existe) {
+          existe.cantidad++;
+        } else {
+          carrito.push({ nombre, precio, cantidad: 1 });
+        }
+        actualizarCarrito();
+        mostrarToast('✅ ' + nombre + ' agregado al carrito');
+        carritoPanel.classList.add('abierto');
+      });
+    });
+
+    function actualizarCarrito() {
+      listaCarrito.innerHTML = '';
+      let total = 0;
+      if (carrito.length === 0) {
+        listaCarrito.innerHTML = '<li class="carrito-vacio">Aún no has agregado nada.</li>';
+        carritoTotal.hidden = true;
+        btnPedir.hidden = true;
+      } else {
+        carrito.forEach((item, idx) => {
+          total += item.precio * item.cantidad;
+          const li = document.createElement('li');
+          li.classList.add('carrito-item');
+          li.innerHTML = `
+            <span class="item-nombre">${item.nombre}</span>
+            <div class="item-controles">
+              <button class="btn-cantidad" data-idx="${idx}" data-op="-">−</button>
+              <span>${item.cantidad}</span>
+              <button class="btn-cantidad" data-idx="${idx}" data-op="+">+</button>
+            </div>
+            <span class="item-precio">RD$${(item.precio * item.cantidad).toLocaleString()}</span>
+          `;
+          listaCarrito.appendChild(li);
+        });
+        carritoTotal.hidden = false;
+        btnPedir.hidden = false;
+        totalMonto.textContent = 'RD$' + total.toLocaleString();
+      }
+      const totalItems = carrito.reduce((s, i) => s + i.cantidad, 0);
+      carritoCount.textContent = totalItems;
+      carritoCount.style.display = totalItems > 0 ? 'inline-block' : 'none';
+
+      // Botones +/- dentro del carrito
+      document.querySelectorAll('.btn-cantidad').forEach(b => {
+        b.addEventListener('click', () => {
+          const idx = parseInt(b.dataset.idx);
+          const op  = b.dataset.op;
+          if (op === '+') {
+            carrito[idx].cantidad++;
+          } else {
+            carrito[idx].cantidad--;
+            if (carrito[idx].cantidad <= 0) carrito.splice(idx, 1);
+          }
+          actualizarCarrito();
+        });
+      });
+    }
+
+    // btnPedir abre el modal de pago
+
+    // ─── 4. BUSCADOR EN ASIDE ───────────────────────────────────────
+    const campoBusqueda     = document.getElementById('campoBusqueda');
+    const btnBuscar         = document.getElementById('btnBuscar');
+    const resultadoBusqueda = document.getElementById('resultadoBusqueda');
+
+    function buscar() {
+      const texto = campoBusqueda.value.trim().toLowerCase();
+      if (!texto) { resultadoBusqueda.hidden = true; return; }
+      const encontradas = [...tarjetas].filter(t =>
+        t.querySelector('h3').textContent.toLowerCase().includes(texto) ||
+        t.querySelector('.descripcion').textContent.toLowerCase().includes(texto) ||
+        t.dataset.cat.includes(texto)
+      );
+      resultadoBusqueda.hidden = false;
+      if (encontradas.length > 0) {
+        const nombres = encontradas.map(t => t.querySelector('h3').textContent).join(', ');
+        resultadoBusqueda.textContent = '✅ Encontrado: ' + nombres;
+        resultadoBusqueda.style.color = '#2a9d8f';
+        // resaltar
+        tarjetas.forEach(t => t.style.opacity = '0.3');
+        encontradas.forEach(t => t.style.opacity = '1');
+      } else {
+        resultadoBusqueda.textContent = '❌ No se encontraron resultados para "' + texto + '"';
+        resultadoBusqueda.style.color = '#e63946';
+        tarjetas.forEach(t => t.style.opacity = '1');
+      }
+    }
+    btnBuscar.addEventListener('click', buscar);
+    campoBusqueda.addEventListener('keydown', e => { if (e.key === 'Enter') buscar(); });
+    campoBusqueda.addEventListener('input', () => {
+      if (!campoBusqueda.value.trim()) {
+        tarjetas.forEach(t => t.style.opacity = '1');
+        resultadoBusqueda.hidden = true;
+      }
+    });
+
+    // ─── 5. OFERTA ALEATORIA EN ASIDE ───────────────────────────────
+    const ofertas = [
+      '🎉 20% en tu primer pedido con código BIENVENIDO',
+      '🍕 Pizza Veloz: 2x1 hoy hasta las 8pm',
+      '🚀 Envío gratis en pedidos mayores a RD$500',
+      '🎁 Postres gratis al pedir combo familiar',
+    ];
+    document.getElementById('ofertaBox').innerHTML =
+      '<p class="oferta-texto">' + ofertas[Math.floor(Math.random() * ofertas.length)] + '</p>';
+
+    // ─── 6. TOAST (notificación flotante) ───────────────────────────
+    function mostrarToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('visible');
+      setTimeout(() => toast.classList.remove('visible'), 3000);
+    }
+  </script>
+
+
+  <!-- ========= MODAL DE PAGO ========= -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-pago">
+      <button class="modal-cerrar" id="modalCerrar">&times;</button>
+      <h2 class="modal-titulo">💳 Finalizar pedido</h2>
+      <div class="resumen-pedido" id="resumenPedido"></div>
+
+      <div class="campo-grupo">
+        <label class="campo-label">Método de pago</label>
+        <div class="metodos-pago">
+          <label class="metodo activo-metodo" id="mTarjeta">
+            <input type="radio" name="metodo" value="tarjeta" checked>
+            <span class="metodo-icono">💳</span><span>Tarjeta</span>
+          </label>
+          <label class="metodo" id="mEfectivo">
+            <input type="radio" name="metodo" value="efectivo">
+            <span class="metodo-icono">💵</span><span>Efectivo</span>
+          </label>
+          <label class="metodo" id="mBilletera">
+            <input type="radio" name="metodo" value="billetera">
+            <span class="metodo-icono">📱</span><span>Billetera</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Formulario Tarjeta -->
+      <div id="formTarjeta">
+        <hr class="modal-hr">
+        <p class="seccion-titulo">Datos de la tarjeta</p>
+        <div class="logos-tarjeta">
+          <span class="logo-visa">VISA</span>
+          <span class="logo-mc">MC</span>
+          <span class="logo-amex">AMEX</span>
+        </div>
+        <div class="campo-grupo">
+          <label class="campo-label" for="nombreTitular">Nombre en la tarjeta</label>
+          <input class="campo-input" type="text" id="nombreTitular" placeholder="Ej: LIA RAMIREZ" maxlength="26">
+          <span class="campo-error" id="errNombre"></span>
+        </div>
+        <div class="campo-grupo">
+          <label class="campo-label" for="numTarjeta">Número de tarjeta</label>
+          <div class="input-icono">
+            <input class="campo-input" type="text" id="numTarjeta" placeholder="0000 0000 0000 0000" maxlength="19">
+            <span id="tipoTarjeta" class="tipo-tarjeta">💳</span>
+          </div>
+          <span class="campo-error" id="errNumero"></span>
+        </div>
+        <div class="fila-dos">
+          <div class="campo-grupo">
+            <label class="campo-label" for="expTarjeta">Vencimiento</label>
+            <input class="campo-input" type="text" id="expTarjeta" placeholder="MM/AA" maxlength="5">
+            <span class="campo-error" id="errExp"></span>
+          </div>
+          <div class="campo-grupo">
+            <label class="campo-label" for="cvvTarjeta">CVV</label>
+            <div class="input-icono">
+              <input class="campo-input" type="password" id="cvvTarjeta" placeholder="&bull;&bull;&bull;" maxlength="4">
+              <span title="3 dígitos al dorso" style="cursor:help;font-size:1.1rem">🛡️</span>
+            </div>
+            <span class="campo-error" id="errCvv"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario Efectivo -->
+      <div id="formEfectivo" hidden>
+        <hr class="modal-hr">
+        <p class="seccion-titulo">Pago en efectivo</p>
+        <div class="campo-grupo">
+          <label class="campo-label" for="montoPagar">¿Con cuánto pagarás?</label>
+          <input class="campo-input" type="number" id="montoPagar" placeholder="Ej: 1000">
+        </div>
+        <p class="nota-efectivo">💡 El repartidor llevará el cambio exacto.</p>
+      </div>
+
+      <!-- Formulario Billetera -->
+      <div id="formBilletera" hidden>
+        <hr class="modal-hr">
+        <p class="seccion-titulo">Billetera digital</p>
+        <div class="metodos-billetera">
+          <label class="metodo-bill"><input type="radio" name="bill" value="paypal" checked> 🅿️ PayPal</label>
+          <label class="metodo-bill"><input type="radio" name="bill" value="apple"> 🍎 Apple Pay</label>
+          <label class="metodo-bill"><input type="radio" name="bill" value="google"> 🟢 Google Pay</label>
+        </div>
+        <p class="nota-efectivo">📲 Serás redirigido para completar el pago.</p>
+      </div>
+
+      <hr class="modal-hr">
+      <p class="seccion-titulo">Dirección de entrega</p>
+      <div class="campo-grupo">
+        <label class="campo-label" for="direccion">Calle y número</label>
+        <input class="campo-input" type="text" id="direccion" placeholder="Ej: Calle Las Flores #45, Los Jardines">
+        <span class="campo-error" id="errDir"></span>
+      </div>
+      <div class="fila-dos">
+        <div class="campo-grupo">
+          <label class="campo-label" for="ciudad">Ciudad</label>
+          <input class="campo-input" type="text" id="ciudad" placeholder="Santo Domingo">
+        </div>
+        <div class="campo-grupo">
+          <label class="campo-label" for="telefono">Teléfono</label>
+          <input class="campo-input" type="tel" id="telefono" placeholder="809-000-0000" maxlength="12">
+        </div>
+      </div>
+
+      <div class="total-modal">Total a pagar: <strong id="totalModalMonto">RD$0</strong></div>
+      <button class="btn-principal btn-bloque btn-confirmar" id="btnConfirmarPago">Confirmar y pagar</button>
+    </div>
+  </div>
+
+  <!-- ========= PANTALLA ÉXITO ========= -->
+  <div class="modal-overlay" id="modalExito" style="display:none;">
+    <div class="modal-exito">
+      <div class="exito-icono">✅</div>
+      <h2>¡Pedido confirmado!</h2>
+      <p id="exitoMensaje"></p>
+      <p class="exito-tiempo">🏍️ Tu pedido llegará en aprox. <strong>25 minutos</strong>.</p>
+      <button class="btn-principal btn-bloque" id="btnExitoCerrar">Volver al inicio</button>
+    </div>
+  </div>
+
+  <script>
+
+    // ─── 7. MODAL DE PAGO ─────────────────────────────────────────
+    const modalOverlay    = document.getElementById('modalOverlay');
+    const modalExito      = document.getElementById('modalExito');
+    const modalCerrar     = document.getElementById('modalCerrar');
+    const btnConfirmarPago= document.getElementById('btnConfirmarPago');
+    const btnExitoCerrar  = document.getElementById('btnExitoCerrar');
+    const resumenPedido   = document.getElementById('resumenPedido');
+    const totalModalMonto = document.getElementById('totalModalMonto');
+
+    function abrirModalPago() {
+      let resumenHTML = '<ul class="resumen-lista">';
+      let total = 0;
+      carrito.forEach(i => {
+        resumenHTML += `<li><span>${i.nombre} x${i.cantidad}</span><span>RD$${(i.precio*i.cantidad).toLocaleString()}</span></li>`;
+        total += i.precio * i.cantidad;
+      });
+      resumenHTML += '</ul>';
+      resumenPedido.innerHTML = resumenHTML;
+      totalModalMonto.textContent = 'RD$' + total.toLocaleString();
+      carritoPanel.classList.remove('abierto');
+      modalOverlay.style.display = 'flex';
+    }
+
+    document.getElementById('btnPedir').addEventListener('click', () => {
+      if (carrito.length === 0) return;
+      abrirModalPago();
+    });
+
+    modalCerrar.addEventListener('click', () => modalOverlay.style.display = 'none');
+    modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) modalOverlay.style.display = 'none'; });
+
+    // Cambio de método
+    document.querySelectorAll('input[name="metodo"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.getElementById('formTarjeta').hidden   = radio.value !== 'tarjeta';
+        document.getElementById('formEfectivo').hidden  = radio.value !== 'efectivo';
+        document.getElementById('formBilletera').hidden = radio.value !== 'billetera';
+        document.querySelectorAll('.metodo').forEach(m => m.classList.remove('activo-metodo'));
+        radio.closest('.metodo').classList.add('activo-metodo');
+      });
+    });
+
+    // Formatear número de tarjeta
+    document.getElementById('numTarjeta').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'').substring(0,16);
+      this.value = v.replace(/(.{4})/g,'$1 ').trim();
+      const t = document.getElementById('tipoTarjeta');
+      if (/^4/.test(v))         t.textContent = '💙 VISA';
+      else if (/^5[1-5]/.test(v)) t.textContent = '🔴 MC';
+      else if (/^3[47]/.test(v))  t.textContent = '🟢 AMEX';
+      else t.textContent = '💳';
+    });
+
+    // Formatear vencimiento MM/AA
+    document.getElementById('expTarjeta').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'');
+      if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2,4);
+      this.value = v;
+    });
+
+    // Formatear teléfono
+    document.getElementById('telefono').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'').substring(0,10);
+      if (v.length >= 7) v = v.substring(0,3)+'-'+v.substring(3,6)+'-'+v.substring(6);
+      else if (v.length >= 4) v = v.substring(0,3)+'-'+v.substring(3);
+      this.value = v;
+    });
+
+    // Validar y confirmar
+    btnConfirmarPago.addEventListener('click', () => {
+      const metodo = document.querySelector('input[name="metodo"]:checked').value;
+      let valido = true;
+      ['errNombre','errNumero','errExp','errCvv','errDir'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.textContent = '';
+      });
+      document.querySelectorAll('.campo-input').forEach(i => i.classList.remove('input-error'));
+
+      if (metodo === 'tarjeta') {
+        const nombre = document.getElementById('nombreTitular').value.trim();
+        const numero = document.getElementById('numTarjeta').value.replace(/\s/g,'');
+        const exp    = document.getElementById('expTarjeta').value.trim();
+        const cvv    = document.getElementById('cvvTarjeta').value.trim();
+        if (nombre.length < 3) { document.getElementById('errNombre').textContent='⚠ Ingresa el nombre del titular'; document.getElementById('nombreTitular').classList.add('input-error'); valido=false; }
+        if (numero.length < 16) { document.getElementById('errNumero').textContent='⚠ Número incompleto (16 dígitos)'; document.getElementById('numTarjeta').classList.add('input-error'); valido=false; }
+        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)) { document.getElementById('errExp').textContent='⚠ Formato MM/AA inválido'; document.getElementById('expTarjeta').classList.add('input-error'); valido=false; }
+        if (cvv.length < 3) { document.getElementById('errCvv').textContent='⚠ CVV inválido'; document.getElementById('cvvTarjeta').classList.add('input-error'); valido=false; }
+      }
+      const dir = document.getElementById('direccion').value.trim();
+      if (dir.length < 5) { document.getElementById('errDir').textContent='⚠ Ingresa una dirección válida'; document.getElementById('direccion').classList.add('input-error'); valido=false; }
+      if (!valido) return;
+
+      const metodoTexto = { tarjeta:'tarjeta de crédito/débito', efectivo:'efectivo', billetera:'billetera digital' };
+      document.getElementById('exitoMensaje').textContent =
+        'Pago con ' + metodoTexto[metodo] + ' procesado correctamente. Entrega en: ' + document.getElementById('direccion').value + '.';
+      modalOverlay.style.display = 'none';
+      modalExito.style.display = 'flex';
+      carrito = [];
+      actualizarCarrito();
+    });
+
+    btnExitoCerrar.addEventListener('click', () => {
+      modalExito.style.display = 'none';
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+  </script>
+</body>
+</html>
